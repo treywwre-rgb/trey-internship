@@ -2,9 +2,33 @@ import React from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import AuthorImage from "../images/author_thumbnail.jpg";
 
 const Author = () => {
+const [loading, setLoading] = React.useState(true);
+const [authorData, setAuthorData] = React.useState(null);
+
+
+  React.useEffect(() => {
+    const fetchAuthorData = async () => {
+      try {
+        const response = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/author`);
+        setAuthorData(response.data);
+      } catch (error) {
+        console.error("Failed to fetch author data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAuthorData();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
