@@ -13,9 +13,10 @@ const AuthorItems = () => {
     const fetchAuthorItems = async () => {
       try {
         const response = await axios.get(
-          `https://us-central1-nft-cloud-functions.cloudfunctions.net/authorItems?author=${id}`
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/author?author=${id}`
         );
         setItems(response.data);
+
       } catch (error) {
         console.error(error);
       }
@@ -33,7 +34,7 @@ const AuthorItems = () => {
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link to="">
-                    <img className="lazy" src={items.authorImage} alt="" />
+                    <img className="lazy" src={item.authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
@@ -57,7 +58,7 @@ const AuthorItems = () => {
                   </div>
                   <Link to="/item-details">
                     <img
-                      src={items.nftImage}
+                      src={item.nftImage}
                       className="lazy nft__item_preview"
                       alt=""
                     />
@@ -65,12 +66,12 @@ const AuthorItems = () => {
                 </div>
                 <div className="nft__item_info">
                   <Link to="/item-details">
-                    <h4>{items.nftId}</h4>
+                    <h4>{item.nftId}</h4>
                   </Link>
-                  <div className="nft__item_price">{items.price} ETH</div>
+                  <div className="nft__item_price">{item.price} ETH</div>
                   <div className="nft__item_like">
                     <i className="fa fa-heart"></i>
-                    <span>{items.likes || 97}</span>
+                    <span>{item.likes || 97}</span>
                   </div>
                 </div>
               </div>
