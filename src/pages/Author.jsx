@@ -62,10 +62,10 @@ const { id } = useParams();
                       <i className="fa fa-check"></i>
                       <div className="profile_name">
                         <h4>
-                          ${authorData ? authorData.authorName : "Author Name"}{" "}
-                          <span className="profile_username">${authorData ? authorData.authorUsername : "Author Username"}</span>
+                          {authorData ? authorData.authorName : "Author Name"}
+                          <span className="profile_username">{authorData ? authorData.tag : "Author Username"}</span>
                           <span id="wallet" className="profile_wallet">
-                           ${authorData ? authorData.authorAddress : "Author Address"}
+                           {authorData ? authorData.address : "Author Address"}
                           </span>
                           <button id="btn_copy" title="Copy Text">
                             Copy
@@ -76,7 +76,7 @@ const { id } = useParams();
                   </div>
                   <div className="profile_follow de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">${authorData ? authorData.authorFollowers : "0"}</div>
+                      <div className="profile_follower">{authorData ? authorData.authorFollowers : "0"}</div>
                       <Link to="#" className="btn-main">
                         Follow
                       </Link>
