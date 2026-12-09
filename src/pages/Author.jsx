@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import axios from "axios";
 import { Link, useParams } from "react-router-dom";
-import authorItems from "../components/author/AuthorItems";
-
+import AuthorItems from "../components/author/AuthorItems";
+import AuthorBanner from "../images/author_banner.jpg";
+import AuthorImage from "../images/author_thumbnail.jpg";
 const Author = () => {
   const [loading, setLoading] = React.useState(true);
   const [authorData, setAuthorData] = React.useState(null);
@@ -13,8 +14,10 @@ const Author = () => {
       setLoading(true);
       try {
         const response = await axios.get(
-          `https://us-central1-nft-cloud-functions.cloudfunctions.net/author?author=${id}`
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
         );
+        console.log("Author ID:", id);
+console.log("API Response:", response.data)
         setAuthorData(response.data);
       } catch (error) {
         console.error(error);

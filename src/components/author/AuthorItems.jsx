@@ -1,30 +1,7 @@
-import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import AuthorBanner from "../../images/author_banner.jpg";
-import axios from "axios";
-import { useParams } from "react-router-dom";
 
-
-const Author = () => {
-  const { id } = useParams();
-  const [authorData, setAuthorData] = useState(null);
-
-  useEffect(() => {
-    const fetchAuthorItems = async () => {
-      try {
-        const response = await axios.get(
-          `https://us-central1-nft-cloud-functions.cloudfunctions.net/author?author=${id}`
-        );
-        setAuthorData(response.data);
-
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchAuthorItems();
-  }, [id]);
+const AuthorItems = ({ authorData }) => {
+  console.log("NFT Collection:", authorData?.nftCollection);
 
   return (
     <div className="de_tab_content">
