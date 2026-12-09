@@ -1,34 +1,30 @@
-import React from "react";
-import AuthorBanner from "../images/author_banner.jpg";
-import AuthorItems from "../components/author/AuthorItems";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
 import axios from "axios";
-import AuthorImage from "../images/author_thumbnail.jpg";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import authorItems from "../components/author/AuthorItems";
 
-const Author = () => {  
-const [loading, setLoading] = React.useState(true);
-const [authorData, setAuthorData] = React.useState(null);
-const { id } = useParams();
+const Author = () => {
+  const [loading, setLoading] = React.useState(true);
+  const [authorData, setAuthorData] = React.useState(null);
+  const { id } = useParams();
 
-  React.useEffect(() => {
-  const fetchAuthorData = async () => {
-    setLoading(true);
+  useEffect(() => {
+    const fetchAuthorData = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/author?author=${id}`
+        );
+        setAuthorData(response.data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    try {
-      const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
-      );
-      setAuthorData(response.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  fetchAuthorData();
-}, [id]);
+    fetchAuthorData();
+  }, [id]);
 
   if (loading) {
     return <div>Loading...</div>;
@@ -87,7 +83,7 @@ const { id } = useParams();
 
               <div className="col-md-12">
                 <div className="de_tab tab_simple">
-                  <AuthorItems />
+                  <AuthorItems authorData={authorData} />
                 </div>
               </div>
             </div>

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
+import AuthorImage from "../../images/author_thumbnail.jpg";
+import AuthorBanner from "../../images/author_banner.jpg";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 
 
-const AuthorItems = () => {
+const Author = () => {
   const { id } = useParams();
-  const [items, setItems] = useState([]);
+  const [authorData, setAuthorData] = useState(null);
 
   useEffect(() => {
     const fetchAuthorItems = async () => {
@@ -15,7 +16,7 @@ const AuthorItems = () => {
         const response = await axios.get(
           `https://us-central1-nft-cloud-functions.cloudfunctions.net/author?author=${id}`
         );
-        setItems(response.data);
+        setAuthorData(response.data);
 
       } catch (error) {
         console.error(error);
@@ -29,12 +30,12 @@ const AuthorItems = () => {
     <div className="de_tab_content">
       <div className="tab-1">
         <div className="row">
-          {items.map((item, index) => (
+          {(authorData?.nftCollection || []).map((item, index) => (
             <div className="col-12 col-sm-6 col-lg-3" key={index}>
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link to="">
-                    <img className="lazy" src={item.authorImage} alt="" />
+                    <img className="lazy" src={authorData?.authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
