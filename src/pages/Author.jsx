@@ -1,10 +1,38 @@
-import React from "react";
-import AuthorBanner from "../images/author_banner.jpg";
+import React, { useEffect } from "react";
+import axios from "axios";
+import { Link, useParams } from "react-router-dom";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link } from "react-router-dom";
+import AuthorBanner from "../images/author_banner.jpg";
 import AuthorImage from "../images/author_thumbnail.jpg";
-
 const Author = () => {
+  const [loading, setLoading] = React.useState(true);
+  const [authorData, setAuthorData] = React.useState(null);
+  const { id } = useParams();
+
+  useEffect(() => {
+    const fetchAuthorData = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
+        );
+        console.log("Author ID:", id);
+console.log("API Response:", response.data)
+        setAuthorData(response.data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAuthorData();
+  }, [id]);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
@@ -25,15 +53,18 @@ const Author = () => {
                 <div className="d_profile de-flex">
                   <div className="de-flex-col">
                     <div className="profile_avatar">
-                      <img src={AuthorImage} alt="" />
+                      <img
+                        src={authorData ? authorData.authorImage : AuthorImage}
+                        alt=""
+                      />
 
                       <i className="fa fa-check"></i>
                       <div className="profile_name">
                         <h4>
-                          Monica Lucas
-                          <span className="profile_username">@monicaaaa</span>
+                          {authorData ? authorData.authorName : "Author Name"}
+                          <span className="profile_username">{authorData ? authorData.tag : "Author Username"}</span>
                           <span id="wallet" className="profile_wallet">
-                            UDHUHWudhwd78wdt7edb32uidbwyuidhg7wUHIFUHWewiqdj87dy7
+                           {authorData ? authorData.address : "Author Address"}
                           </span>
                           <button id="btn_copy" title="Copy Text">
                             Copy
@@ -44,7 +75,7 @@ const Author = () => {
                   </div>
                   <div className="profile_follow de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">573 followers</div>
+                      <div className="profile_follower">{authorData ? authorData.authorFollowers : "0"}</div>
                       <Link to="#" className="btn-main">
                         Follow
                       </Link>
@@ -55,7 +86,7 @@ const Author = () => {
 
               <div className="col-md-12">
                 <div className="de_tab tab_simple">
-                  <AuthorItems />
+                  <AuthorItems authorData={authorData} />
                 </div>
               </div>
             </div>
