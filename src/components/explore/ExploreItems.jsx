@@ -9,7 +9,7 @@ import Countdown from "../UI/Countdown";
 const ExploreItems = () => {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState([]);
-
+  const [displayCards, setDisplayCards] = useState(8); // State to control the number of cards displayed
 
   useEffect(() => {
     // Simulate an API call to fetch data
@@ -24,6 +24,7 @@ const ExploreItems = () => {
     fetchData().finally(() => setLoading(false)); // Set loading to false after data is fetched
   }, []);
 
+  
   if (loading) {
     return (
       <div className="row">
@@ -35,18 +36,24 @@ const ExploreItems = () => {
       </div>
     );
   }
-
+  function filterItems() {
+    
+  }
+ 
+  setTimeout(() =>{
+    filterItems()
+  })
   return (
     <>
       <div>
-        <select id="filter-items" defaultValue="">
+        <select id="filter-items" defaultValue="" onChange={(event) => filterItems(event.target.value)}>
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {items.map((item, index) => (
+      {items.slice(0, displayCards).map((item, index) => (
         <div
           key={index}
           className="d-item col-12 col-sm-6 col-lg-3"
@@ -64,7 +71,7 @@ const ExploreItems = () => {
               </Link>
             </div>
            <Countdown
-           expiryDate={new Date(Date.now() + 6 * 60 * 60 * 1000)}
+           expiryDate={item.expiryDate} 
 /> 
 
             <div className="nft__item_wrap">
@@ -85,7 +92,7 @@ const ExploreItems = () => {
                   </div>
                 </div>
               </div>
-              <Link to={`/item-details/${item.id}`}>
+              <Link to={`/item-details/${item.nftId}`}>
                 <img src={item.nftImage} className="lazy nft__item_preview" alt="" />
               </Link>
             </div>
@@ -102,13 +109,16 @@ const ExploreItems = () => {
           </div>
         </div>
       ))}
-      <div className="col-md-12 text-center">
+      {displayCards < items.length && (
+      <div onClick={() => setDisplayCards(displayCards + 4)} className="col-md-12 text-center">
         <Link to="" id="load-more" className="btn-main lead">
           Load more
         </Link>
       </div>
+      )}
     </>
   );
-};
+}
+
 
 export default ExploreItems;
