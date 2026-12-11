@@ -11,20 +11,29 @@ const ExploreItems = () => {
   const [items, setItems] = useState([]);
   const [displayCards, setDisplayCards] = useState(8); // State to control the number of cards displayed
 
+  const fetchData = async (filterValue) => {
+    if (filterValue) {
+      const response = await axios .get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filterValue}`);
+      setItems(response.data);
+      return;
+    }
+  
+
+  try {const response = await axios.get(
+    `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore`,
+  );
+  setItems(response.data)
+} catch (error) {
+  console.error("Error fetching data:',error")
+  }
+  };
   useEffect(() => {
     // Simulate an API call to fetch data
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/explore`);
-        setItems(response.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
+    
     fetchData().finally(() => setLoading(false)); // Set loading to false after data is fetched
   }, []);
 
-  
+
   if (loading) {
     return (
       <div className="row">
@@ -36,17 +45,11 @@ const ExploreItems = () => {
       </div>
     );
   }
-  function filterItems() {
-    
-  }
- 
-  setTimeout(() =>{
-    filterItems()
-  })
+  
   return (
     <>
       <div>
-        <select id="filter-items" defaultValue="" onChange={(event) => filterItems(event.target.value)}>
+        <select id="filter-items" defaultValue="" onChange={(event) => fetchData(event.target.value)}>
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
