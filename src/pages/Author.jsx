@@ -7,6 +7,7 @@ import AuthorImage from "../images/author_thumbnail.jpg";
 const Author = () => {
   const [loading, setLoading] = React.useState(true);
   const [authorData, setAuthorData] = React.useState(null);
+  const [following, setFollowing] = React.useState(false)
   const { id } = useParams();
 
   useEffect(() => {
@@ -75,9 +76,9 @@ console.log("API Response:", response.data)
                   </div>
                   <div className="profile_follow de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">{authorData ? authorData.authorFollowers : "0"}</div>
-                      <Link to="#" className="btn-main">
-                        Follow
+                      <div className="profile_follower">{authorData ?following ?  authorData.followers + 1 : authorData.followers : "0"}</div>
+                      <Link to="#" className="btn-main" onClick={()=> setFollowing(prev=> !prev)}>
+                        {following? "Unfollow" : "Follow"}
                       </Link>
                     </div>
                   </div>
