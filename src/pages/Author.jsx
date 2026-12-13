@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import AuthorItems from "../components/author/AuthorItems";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorImage from "../images/author_thumbnail.jpg";
-
+import Skeleton from "../components/UI/Skeleton";
 
 const Author = () => {
   const [loading, setLoading] = React.useState(true);
@@ -33,7 +33,12 @@ console.log("API Response:", response.data)
   }, [id]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <section className="container">
+      <Skeleton width="150px" height="150px" borderRadius="50%" />
+      <Skeleton width="200px" height="24px" borderRadius="4px" />
+      </section>
+    );
   }
 
   return (
