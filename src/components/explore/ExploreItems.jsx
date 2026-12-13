@@ -13,7 +13,7 @@ const ExploreItems = () => {
 
   const fetchData = async (filterValue) => {
     if (filterValue) {
-      const response = await axios .get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filterValue}`);
+      const response = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filterValue}`);
       setItems(response.data);
       return;
     }
