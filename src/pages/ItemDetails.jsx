@@ -1,14 +1,44 @@
 import React, { useEffect } from "react";
 import EthImage from "../images/ethereum.svg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import AuthorImage from "../images/author_thumbnail.jpg";
 import nftImage from "../images/nftImage.jpg";
+import axios from "axios";
+import Skeleton from "../components/UI/Skeleton";
+
 
 const ItemDetails = () => {
+  const [itemData, setItemData] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const { id } = useParams();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    setLoading(true);
+    const fetchItemData = async () => {
+      try {
+        const response = await axios.get(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
+        );
+        setItemData(response.data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
+    fetchItemData();
+    window.scrollTo(0, 0);
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="container">
+        <Skeleton width="100%" height="400px" borderRadius="8px" />
+        <Skeleton width="200px" height="24px" borderRadius="4px" />
+        <Skeleton width="100%" height="100px" borderRadius="4px" />
+      </div>
+    );
+  }
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
@@ -18,7 +48,7 @@ const ItemDetails = () => {
             <div className="row">
               <div className="col-md-6 text-center">
                 <img
-                  src={nftImage}
+                  src={itemData ? itemData.nftImage : nftImage}
                   className="img-fluid img-rounded mb-sm-30 nft-image"
                   alt=""
                 />
@@ -30,11 +60,11 @@ const ItemDetails = () => {
                   <div className="item_info_counts">
                     <div className="item_info_views">
                       <i className="fa fa-eye"></i>
-                      100
+                      {itemData ? itemData.views : 0}
                     </div>
                     <div className="item_info_like">
                       <i className="fa fa-heart"></i>
-                      74
+                      {itemData ? itemData.likes : 0}
                     </div>
                   </div>
                   <p>
@@ -44,7 +74,7 @@ const ItemDetails = () => {
                   </p>
                   <div className="d-flex flex-row">
                     <div className="mr40">
-                      <h6>Owner</h6>
+                      <h6>{itemData ? itemData.ownerName : "Creator"}</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
