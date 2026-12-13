@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import AuthorItems from "../components/author/AuthorItems";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorImage from "../images/author_thumbnail.jpg";
+
+
 const Author = () => {
   const [loading, setLoading] = React.useState(true);
   const [authorData, setAuthorData] = React.useState(null);
@@ -13,7 +15,7 @@ const Author = () => {
   useEffect(() => {
     const fetchAuthorData = async () => {
       setLoading(true);
-      try {
+      try{
         const response = await axios.get(
           `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
         );
