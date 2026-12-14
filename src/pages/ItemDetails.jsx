@@ -15,10 +15,13 @@ const ItemDetails = () => {
     setLoading(true);
     const fetchItemData = async () => {
       try {
+        console.log("NFT ID:", id);
         const response = await axios.get(
           `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
         );
+        
         setItemData(response.data);
+        console.log(response.data)
       } catch (error) {
         console.error(error);
       } finally {
@@ -55,7 +58,7 @@ const ItemDetails = () => {
               </div>
               <div className="col-md-6">
                 <div className="item_info">
-                  <h2>Rainbow Style #194</h2>
+                  <h2>{itemData ? itemData.title : "NFT Title"}</h2>
 
                   <div className="item_info_counts">
                     <div className="item_info_views">
@@ -68,22 +71,20 @@ const ItemDetails = () => {
                     </div>
                   </div>
                   <p>
-                    doloremque laudantium, totam rem aperiam, eaque ipsa quae ab
-                    illo inventore veritatis et quasi architecto beatae vitae
-                    dicta sunt explicabo.
+                    {itemData ? itemData.description || "No description available for this NFT." : "No description available for this NFT."}
                   </p>
                   <div className="d-flex flex-row">
                     <div className="mr40">
-                      <h6>{itemData ? itemData.ownerName : "Creator"}</h6>
+                      <h6>Owner</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img className="lazy" src={itemData ? itemData.creatorImage : AuthorImage} alt="" />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          <Link to="/author">{itemData ? itemData.ownerName : "Creator"}</Link>
                         </div>
                       </div>
                     </div>
@@ -95,12 +96,12 @@ const ItemDetails = () => {
                       <div className="item_author">
                         <div className="author_list_pp">
                           <Link to="/author">
-                            <img className="lazy" src={AuthorImage} alt="" />
+                            <img className="lazy" src={itemData ? itemData.ownerImage : AuthorImage} alt="" />
                             <i className="fa fa-check"></i>
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">Monica Lucas</Link>
+                          <Link to="/author">{itemData ? itemData.creatorName: "Creator"}</Link>
                         </div>
                       </div>
                     </div>
@@ -108,7 +109,7 @@ const ItemDetails = () => {
                     <h6>Price</h6>
                     <div className="nft-item-price">
                       <img src={EthImage} alt="" />
-                      <span>1.85</span>
+                      <span>{itemData ? itemData.price : 0}</span>
                     </div>
                   </div>
                 </div>

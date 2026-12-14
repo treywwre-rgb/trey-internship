@@ -43,7 +43,7 @@ const AuthorItems = ({ authorData }) => {
                   </Link>
                 </div>
                 <div className="nft__item_info">
-                  <Link to="/item-details">
+                  <Link to={`/item-details/${item.nftId}`}>
                     <h4>{item.nftId}</h4>
                   </Link>
                   <div className="nft__item_price">{item.price} ETH</div>
