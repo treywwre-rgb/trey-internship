@@ -33,13 +33,13 @@ const Landing = () => {
                 interchangeable
               </p>
               <div className="spacer-10"></div>
-              <Link className="btn-main lead" to="/explore">
+              <Link data-aos="fadeInUp" data-aos-delay="1.25s" data-aos-duration="1.25s" className="btn-main lead" to="/explore">
                 Explore
               </Link>
               <div className="mb-sm-30"></div>
             </div>
             <div className="col-md-6 xs-hide">
-              <img src={NFT} className="lazy img-fluid" alt="" />
+              <img src={NFT} data-aos="fade-in" data-aos-delay="1.25s" data-aos-duration="1.25s" className="lazy img-fluid" alt="" />
             </div>
           </div>
         </div>
