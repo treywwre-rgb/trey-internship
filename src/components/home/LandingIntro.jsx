@@ -45,7 +45,7 @@ const LandingIntro = () => {
                 <p data-aos="fadeInUp" data-aos-delay="0.25s" data-aos-duration="0.25s" style="visibility: hidden;">
                   Sed ut perspiciatis unde omnis iste natus error sit voluptatem
                   accusantium doloremque laudantium, totam rem.
-                </p>
+                </p>cd
               </div>
               <i className="wm icon_tags_alt"></i>
             </div>
