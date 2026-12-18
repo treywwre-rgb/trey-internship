@@ -22,7 +22,7 @@ const LandingIntro = () => {
           </div>
           <div className="col-lg-4 col-md-6 mb-sm-30">
             <div className="feature-box f-boxed style-3">
-              <i data-aos="fade-up" className="bg-color-2 i-boxed icon_cloud-upload_alt" style="visibility: visible;"></i>
+              <i data-aos="fade-up" className="bg-color-2 i-boxed icon_cloud-upload_alt" style={{ visibility: "visible" }}></i>
               <div className="text">
                 <h4 data-aos="fade-up">
                   Add your NFT's
@@ -42,7 +42,7 @@ const LandingIntro = () => {
                 <h4 data-aos="fadeInUp">
                   Sell your NFT's
                 </h4>
-                <p data-aos="fade-up" data-aos-delay="250" data-aos-duration="250" style="visibility: hidden;">
+                <p data-aos="fade-up" data-aos-delay="250" data-aos-duration="250" style={{ visibility: "visible" }}>
                   Sed ut perspiciatis unde omnis iste natus error sit voluptatem
                   accusantium doloremque laudantium, totam rem.
                 </p>
