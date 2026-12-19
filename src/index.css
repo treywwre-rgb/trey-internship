@@ -41,6 +41,37 @@
   opacity: 1;
 }
 
+.nft-slider .slick-prev,
+.nft-slider .slick-next {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nft-slider .slick-prev:hover,
+.nft-slider .slick-next:hover,
+.nft-slider .slick-prev:focus,
+.nft-slider .slick-next:focus,
+.nft-slider .slick-prev:active,
+.nft-slider .slick-next:active {
+  background: white !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nft-slider .slick-prev:hover,
+.nft-slider .slick-next:hover,
+.nft-slider .slick-prev:active,
+.nft-slider .slick-next:active {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.nft-slider .slick-prev:hover::before,
+.nft-slider .slick-next:hover::before,
+.nft-slider .slick-prev:focus::before,
+.nft-slider .slick-next:focus::before {
+  color: black !important;
+  opacity: 1 !important;
+}
+
 .nft-slider .slick-prev::before {
   content: "‹";
 }
